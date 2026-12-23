@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="A bold personal portfolio with a cobalt hero, a short bio, large project entries for a student dashboard, a learning platform, a food ordering demo and a phone repair site, and a contact form that opens an email draft.">
+<title>Portfolio | Pavan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cobalt:#1d3bff;--paper:#f5f3ee;--night:#0b0b0b;--tomato:#ff5a36;--ochre:#f4b23e;--sage:#9ed8b4;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--night);font:500 17px/1.6 var(--display);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:4px}
+.wrap{padding:0 var(--pad)}
+
+/* Hero */
+.hero{background:var(--cobalt);color:var(--paper);padding:clamp(28px,4vw,48px) var(--pad) clamp(48px,8vw,96px);min-height:86vh;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:16px}
+.topline nav{display:flex;gap:24px;flex-wrap:wrap}
+.topline a{text-decoration:none;border-bottom:2px solid transparent}
+.topline a:hover{border-bottom-color:var(--paper)}
+.name{font:800 clamp(72px,17vw,250px)/.84 var(--display);letter-spacing:-.055em;margin:0;overflow-wrap:anywhere}
+.hero-foot{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;flex-wrap:wrap}
+.lede{font:600 clamp(22px,3vw,34px)/1.2 var(--display);letter-spacing:-.02em;max-width:22ch;margin:0}
+.badge{background:var(--paper);color:var(--cobalt);border-radius:999px;padding:12px 20px;font-weight:700;text-decoration:none;white-space:nowrap}
+.badge:hover{background:var(--ochre);color:var(--night)}
+
+/* Bio */
+.bio{padding:clamp(64px,10vw,130px) var(--pad);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px)}
+.pull{font:800 clamp(36px,5.2vw,68px)/1.02 var(--display);letter-spacing:-.035em;margin:0}
+.pull mark{background:var(--ochre);color:var(--night);padding:0 .08em;border-radius:.1em}
+.bio-copy p{margin:0 0 18px;font-size:19px;max-width:44ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips span{border:2px solid var(--night);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+.chips span:nth-child(1){background:var(--sage)}
+.chips span:nth-child(2){background:var(--ochre)}
+.chips span:nth-child(3){background:var(--tomato);color:var(--paper);border-color:var(--tomato)}
+
+/* Projects */
+.projects{background:var(--night);color:var(--paper);padding:clamp(64px,10vw,120px) var(--pad)}
+.section-title{font:800 clamp(52px,9vw,128px)/.9 var(--display);letter-spacing:-.05em;margin:0 0 clamp(40px,6vw,72px)}
+.project{display:grid;grid-template-columns:clamp(120px,18vw,220px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,4vw,44px) 0;border-top:1px solid #2b2b2b;text-decoration:none}
+.project:last-child{border-bottom:1px solid #2b2b2b}
+.tile{aspect-ratio:1;border-radius:24px;display:grid;place-items:center;font:800 clamp(44px,6vw,80px)/1 var(--display);letter-spacing:-.04em;color:var(--night);transition:transform .35s ease,border-radius .35s ease}
+.project:hover .tile,.project:focus-visible .tile{transform:rotate(-4deg);border-radius:50%}
+.t-learn{background:var(--tomato)}
+.t-food{background:var(--ochre)}
+.t-fix{background:var(--sage)}
+.t-hub{background:var(--cobalt);color:var(--paper)}
+.project h3{font:800 clamp(40px,6.4vw,92px)/.95 var(--display);letter-spacing:-.045em;margin:0 0 16px;transition:color .25s ease}
+.project:hover h3{color:var(--ochre)}
+.project p{margin:0 0 14px;max-width:52ch;color:#cfcbc2;font-size:18px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;font-weight:700}
+.meta .go{color:var(--paper);border-bottom:2px solid var(--tomato)}
+.meta .soon{color:#8b8880;font-weight:500}
+
+/* Contact */
+.contact{background:var(--tomato);padding:clamp(64px,10vw,120px) var(--pad)}
+.contact h2{font:800 clamp(56px,10vw,150px)/.88 var(--display);letter-spacing:-.05em;margin:0 0 40px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;max-width:960px}
+label{display:grid;gap:8px;font-weight:700;font-size:15px}
+.full{grid-column:1/-1}
+input,textarea{font:inherit;font-weight:500;font-size:19px;color:var(--night);background:transparent;border:0;border-bottom:3px solid var(--night);padding:10px 0;border-radius:0;width:100%}
+input::placeholder,textarea::placeholder{color:#7a2a1a}
+textarea{min-height:140px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--paper)}
+button{justify-self:start;background:var(--night);color:var(--paper);border:0;border-radius:999px;padding:18px 34px;font:800 18px var(--display);cursor:pointer;transition:background .2s ease}
+button:hover{background:var(--cobalt)}
+.note{font-size:14px;margin:0;color:#3b0f06;grid-column:1/-1}
+footer{background:var(--paper);padding:28px var(--pad) 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:15px}
+
+@media (max-width:820px){
+  .bio{grid-template-columns:1fr}
+  .project{grid-template-columns:1fr}
+  .tile{width:clamp(96px,28vw,140px)}
+  form{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="topline">
+    <strong>Portfolio</strong>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div>
+    <h1 class="name">Pavan</h1>
+    <div class="hero-foot" style="margin-top:32px">
+      <p class="lede">I build clear, useful web pages and learn by making them real.</p>
+      <a class="badge" href="#contact">Hire me</a>
+    </div>
+  </div>
+</header>
+
+<section class="bio" id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" class="pull">Students who <mark>ship</mark> things that work on a phone.</h2>
+  <div class="bio-copy">
+    <p>I'm a student focused on web development, programming and data. I like building small, complete things: a study dashboard, a learning platform, a food ordering page.</p>
+    <p>Right now I'm making my projects work well on phones, saving user data, and writing interfaces people can use without instructions.</p>
+    <div class="chips" aria-label="Skills">
+      <span>HTML and CSS</span>
+      <span>JavaScript</span>
+      <span>Python</span>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects" aria-labelledby="projectsTitle">
+  <h2 id="projectsTitle" class="section-title">Projects</h2>
+
+  <a class="project" href="https://claude.ai/artifact/Vc9Y6KGW1Nh7s3jbggp3Di">
+    <div class="tile t-learn" aria-hidden="true">LF</div>
+    <div>
+      <h3>LEARNIFY</h3>
+      <p>A student learning dashboard with course progress, a task checklist, course search, and lesson completion inside each course preview.</p>
+      <div class="meta"><span class="go">View project</span><span>HTML · CSS · JavaScript</span></div>
+    </div>
+  </a>
+
+  <a class="project" href="https://claude.ai/artifact/H28nQm5iupwBP6JBwB6V1B">
+    <div class="tile t-food" aria-hidden="true">FF</div>
+    <div>
+      <h3>FOODFUSION</h3>
+      <p>A food landing page with menu filters, add-to-cart with quantity controls, an order summary, and a demo checkout in rupees.</p>
+      <div class="meta"><span class="go">View project</span><span>HTML · CSS · JavaScript</span></div>
+    </div>
+  </a>
+
+  <a class="project" href="https://pavans-15.github.io/Quickfix.github.io/">
+    <div class="tile t-fix" aria-hidden="true">QF</div>
+    <div>
+      <h3>QuickFix Mobiles</h3>
+      <p>A one-page site for a neighbourhood phone repair shop, with services, opening hours, and frequently asked questions.</p>
+      <div class="meta"><span class="go">View project</span><span>HTML · CSS</span></div>
+    </div>
+  </a>
+
+  <article class="project" style="cursor:default">
+    <div class="tile t-hub" aria-hidden="true">SH</div>
+    <div>
+      <h3>StudentHub</h3>
+      <p>A student dashboard with tasks, notes, a Pomodoro focus timer, and a weekly timetable. Works with touch gestures on phones.</p>
+      <div class="meta"><span class="soon">Available as a file. Add a link once it's hosted.</span><span>HTML · CSS · JavaScript</span></div>
+    </div>
+  </article>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contactTitle">
+  <h2 id="contactTitle">Let's build something.</h2>
+  <form id="contactForm">
+    <label>Your name <input name="name" required autocomplete="name" placeholder="Jane Doe"></label>
+    <label>Your email <input name="email" type="email" required autocomplete="email" placeholder="jane@example.com"></label>
+    <label class="full">Message <textarea name="message" required placeholder="Tell me about your project"></textarea></label>
+    <button type="submit">Open email draft</button>
+    <p class="note">This opens a new email in your mail app. Nothing is sent from this page.</p>
+  </form>
+</section>
+
+<footer>
+  <span>© Pavan</span>
+  <span>Built with HTML, CSS and JavaScript</span>
+</footer>
+
+<script>
+// Where contact messages are sent
+const CONTACT_EMAIL="spavanx15@gmail.com";
+document.getElementById("contactForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const subject=encodeURIComponent("Hello from your portfolio");
+  const body=encodeURIComponent(`${f.get("message")}\n\n— ${f.get("name")} (${f.get("email")})`);
+  window.location.href=`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+});
+</script>
+</body>
+</html>
